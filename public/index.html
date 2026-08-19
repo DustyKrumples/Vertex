@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>VERTEX Mobile Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Oxanium:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <main class="mobile-app">
+      <header class="hero">
+        <p class="hero-kicker">Wearable Jump Intelligence</p>
+        <div class="hero-row">
+          <h1>VERTEX</h1>
+          <span id="connectionPill" class="pill disconnected">Offline</span>
+        </div>
+        <p class="hero-sub">Mobile demo shell for simulator now, ESP32/BNO085 feed next.</p>
+      </header>
+
+      <section class="strip-card">
+        <div>
+          <p class="label">Current Jump</p>
+          <p class="big" id="currentJump">0.0 cm</p>
+        </div>
+        <div>
+          <p class="label">Timer</p>
+          <p class="big" id="timerValue">00:00</p>
+        </div>
+      </section>
+
+      <section class="action-row">
+        <button id="startBtn" class="btn btn-go">Start</button>
+        <button id="stopBtn" class="btn btn-stop">Stop</button>
+      </section>
+
+      <section class="mini-grid">
+        <article class="metric"><p>Session Max</p><strong id="sessionMax">0.0</strong></article>
+        <article class="metric"><p>Average</p><strong id="sessionAverage">0.0</strong></article>
+        <article class="metric"><p>Jumps</p><strong id="totalJumps">0</strong></article>
+        <article class="metric"><p>Battery</p><strong id="battery">100%</strong></article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Session Quality</h2>
+          <span id="fatigueTrend" class="trend trend-stable">Stable</span>
+        </div>
+        <div class="quality-grid">
+          <div><span>Fatigue</span><strong id="fatigueValue">0.0%</strong></div>
+          <div><span>Median</span><strong id="statMedian">0.0 cm</strong></div>
+          <div><span>Total Airtime</span><strong id="statAirtime">0.0 s</strong></div>
+          <div><span>Workload</span><strong id="workload">0.0</strong></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Live Trend</h2>
+        <canvas id="heightChart" width="720" height="240"></canvas>
+      </section>
+
+      <section class="panel">
+        <h2>Jump Feed</h2>
+        <div id="feedList" class="feed-list"></div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/runtime-config.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/charts.js"></script>
+    <script src="/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VERTEX Leaderboard</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="kicker">Volleyball Jump Tracker</p>
+          <h1>Local Leaderboard</h1>
+        </div>
+        <nav>
+          <a class="nav-link" href="/index.html">Dashboard</a>
+          <a class="nav-link" href="/history.html">History</a>
+          <a class="nav-link active" href="/leaderboard.html">Leaderboard</a>
+        </nav>
+      </header>
+
+      <section class="metrics-grid leaderboard-grid">
+        <article class="metric-card">
+          <h2>Highest Jump Ever</h2>
+          <p id="lbHighestJump">0.0 cm</p>
+        </article>
+        <article class="metric-card">
+          <h2>Highest Average Session</h2>
+          <p id="lbHighestAverage">0.0 cm</p>
+        </article>
+        <article class="metric-card">
+          <h2>Most Jumps in Session</h2>
+          <p id="lbMostJumps">0</p>
+        </article>
+        <article class="metric-card">
+          <h2>Long-Term Average</h2>
+          <p id="lbLongTerm">0.0 cm</p>
+        </article>
+      </section>
+    </div>
+    <script src="/js/api.js"></script>
+    <script src="/js/leaderboard.js"></script>
+  </body>
+</html>
